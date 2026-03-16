@@ -185,7 +185,8 @@ http://127.0.0.1:8000
 ![Orders Page](screenshots/orders.png)
 
 ### Swagger API Documentation
-![Swagger API Documentation](screenshots/swagger.png)
+![Swagger API Documentation](screenshots/swagger.jpeg)
+
 
 # API Endpoints
 
