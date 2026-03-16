@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP Purchase Order System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>ERP Purchase Order System</h1>
+      <p class="subtitle">Simple Purchase Order Management</p>
+    </header>
+
+    <section class="card">
+      <h2>API Settings</h2>
+      <div class="form-grid">
+        <div class="field full-width">
+          <label for="apiBaseInput">Backend API Base URL</label>
+          <input
+            type="text"
+            id="apiBaseInput"
+            value="http://127.0.0.1:8000"
+            placeholder="http://127.0.0.1:8000"
+          />
+        </div>
+      </div>
+      <div class="button-row">
+        <button id="saveApiBaseBtn">Save API URL</button>
+        <button id="testConnectionBtn" class="secondary">Test Connection</button>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-section="vendorsSection">Vendors</button>
+      <button class="tab-btn" data-section="productsSection">Products</button>
+      <button class="tab-btn" data-section="createPOSection">Create PO</button>
+      <button class="tab-btn" data-section="ordersSection">Orders</button>
+    </nav>
+
+    <div id="messageBox"></div>
+
+    <section id="vendorsSection" class="card section active">
+      <div class="section-header">
+        <h2>Add Vendor</h2>
+      </div>
+
+      <form id="vendorForm" class="form-grid">
+        <div class="field">
+          <label for="vendor_name">Vendor Name</label>
+          <input type="text" id="vendor_name" required />
+        </div>
+
+        <div class="field">
+          <label for="contact_email">Email</label>
+          <input type="email" id="contact_email" />
+        </div>
+
+        <div class="field">
+          <label for="phone_number">Phone</label>
+          <input type="text" id="phone_number" />
+        </div>
+
+        <div class="field">
+          <label for="address">Address</label>
+          <input type="text" id="address" />
+        </div>
+
+        <div class="full-width">
+          <button type="submit">Add Vendor</button>
+        </div>
+      </form>
+
+      <div class="section-header top-space">
+        <h2>Vendor List</h2>
+        <button id="refreshVendorsBtn" class="secondary small-btn">Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody id="vendorsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="productsSection" class="card section">
+      <div class="section-header">
+        <h2>Add Product</h2>
+      </div>
+
+      <form id="productForm" class="form-grid">
+        <div class="field">
+          <label for="product_name">Product Name</label>
+          <input type="text" id="product_name" required />
+        </div>
+
+        <div class="field">
+          <label for="sku">SKU</label>
+          <input type="text" id="sku" required />
+        </div>
+
+        <div class="field">
+          <label for="unit_price">Unit Price</label>
+          <input type="number" min="1" id="unit_price" required />
+        </div>
+
+        <div class="field">
+          <label for="stock_quantity">Stock Quantity</label>
+          <input type="number" min="0" id="stock_quantity" required />
+        </div>
+
+        <div class="full-width">
+          <button type="submit">Add Product</button>
+        </div>
+      </form>
+
+      <div class="section-header top-space">
+        <h2>Product List</h2>
+        <button id="refreshProductsBtn" class="secondary small-btn">Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>SKU</th>
+              <th>Price</th>
+              <th>Stock</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="createPOSection" class="card section">
+      <div class="section-header">
+        <h2>Create Purchase Order</h2>
+      </div>
+
+      <form id="poForm" class="form-grid">
+        <div class="field full-width">
+          <label for="po_vendor_id">Select Vendor</label>
+          <select id="po_vendor_id" required>
+            <option value="">Choose Vendor</option>
+          </select>
+        </div>
+
+        <div class="field full-width">
+          <label>Select Products and Quantity</label>
+          <div id="productSelectionBox" class="product-list"></div>
+        </div>
+
+        <div class="full-width">
+          <button type="submit">Create Purchase Order</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="ordersSection" class="card section">
+      <div class="section-header">
+        <h2>Purchase Orders</h2>
+        <button id="refreshOrdersBtn" class="secondary small-btn">Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PO ID</th>
+              <th>Vendor</th>
+              <th>Date</th>
+              <th>Subtotal</th>
+              <th>Tax</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
