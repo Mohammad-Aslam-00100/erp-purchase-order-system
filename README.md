@@ -170,6 +170,22 @@ http://127.0.0.1:8000
 ```
 
 ---
+## Screenshots
+
+### Vendors Page
+![Vendors Page](screenshots/vendors.png)
+
+### Products Page
+![Products Page](screenshots/products.png)
+
+### Create Purchase Order Page
+![Create Purchase Order Page](screenshots/create-po.png)
+
+### Orders Page
+![Orders Page](screenshots/orders.png)
+
+### Swagger API Documentation
+![Swagger API Documentation](screenshots/swagger.png)
 
 # API Endpoints
 
